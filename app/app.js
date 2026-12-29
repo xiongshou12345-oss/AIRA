@@ -1,5 +1,3 @@
-import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
-
 const MODEL_ID = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
 const STORAGE_KEY = "aira-local-chat-v1";
 const SYSTEM_PROMPT = `你是 Aira，一个专属的中文 AI 助手。
@@ -96,6 +94,7 @@ async function startLocalModel() {
       setStatus("正在下载/载入模型", "loading");
     };
 
+    const { CreateMLCEngine } = await import("https://esm.run/@mlc-ai/web-llm");
     engine = await CreateMLCEngine(MODEL_ID, {
       initProgressCallback: progressCallback,
       logLevel: "WARN"
